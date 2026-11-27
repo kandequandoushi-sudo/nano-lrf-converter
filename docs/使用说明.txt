@@ -19,7 +19,7 @@ DJI NANO LRF 转换器  v2.2（NANO 兼容 · 多槽批量 · GPU 加速 · 半�
 一、文件说明
 ----------------------------------------
 NanoLrfConverter.exe      主程序
-ffmpeg.exe                转码引擎（FFmpeg 6.1.1，GPLv3）
+ffmpeg.exe                转码引擎（GPLv3，发布包为 gyan.dev essentials 构建）
 python\                   内置运行环境（不要删）
 工具脚本\                 注入 DJI 元数据的脚本（不要删）
 模板\                     占位槽：每对 原厂 .LRF + .MP4（需要你自己准备）
@@ -303,7 +303,7 @@ DJI 元数据：djmd 数据轨 + udta（©uid、fsid、btec、Xtra、缩略图�
 十一、第三方与许可证
 ----------------------------------------
 本项目：GPL-3.0，全文见 LICENSE。
-FFmpeg 6.1.1（GPLv3）：https://ffmpeg.org/
+FFmpeg（GPLv3，发布包内为 gyan.dev essentials 构建，含 libx264 / nvenc / amf / qsv）：https://ffmpeg.org/
 Python 3.11.9（PSF License）：https://www.python.org/
 许可证原文见 FFmpeg-GPLv3-许可证.txt 和 python\LICENSE.txt。
 

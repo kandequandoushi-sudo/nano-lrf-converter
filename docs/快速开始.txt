@@ -103,5 +103,5 @@ NANO 不认直接新增的文件。
 八、许可证
 ----------------------------------------
 本项目：GPL-3.0（见 LICENSE）。
-FFmpeg 6.1.1（GPLv3）：https://ffmpeg.org/
+FFmpeg（GPLv3，发布包为 gyan.dev essentials 构建）：https://ffmpeg.org/
 Python 3.11.9（PSF License）：https://www.python.org/

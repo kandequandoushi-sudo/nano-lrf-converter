@@ -43,7 +43,7 @@ Osmo Nano 的相册并不扫描文件夹，而是读取相机自己的媒体数�
 3. 双击 `NanoLrfConverter.exe`；
 4. 首次使用先按《使用说明》第二节准备占位槽。
 
-发布包内已包含 FFmpeg 6.1.1、Python 3.11.9 embeddable 和全部脚本，**不需要联网、不需要安装任何运行库**。
+发布包内已包含 FFmpeg（gyan.dev essentials 构建，含 libx264 / nvenc / amf / qsv）、Python 3.11.9 embeddable 和全部脚本，**不需要联网、不需要安装任何运行库**。
 
 ### 方式二：从源码构建
 
@@ -206,7 +206,7 @@ Copyright (C) 2026 kandequandoushi-sudo
 
 运行时打包的第三方组件：
 
-- **FFmpeg 6.1.1**（GPLv3，含 libx264 / nvenc / amf / qsv），源码见 <https://ffmpeg.org/>，许可证原文见 [licenses/FFmpeg-GPLv3.txt](licenses/FFmpeg-GPLv3.txt)
+- **FFmpeg**（GPLv3，发布包内为 gyan.dev essentials 构建，含 libx264 / nvenc / amf / qsv），源码见 <https://ffmpeg.org/>，许可证原文见 [licenses/FFmpeg-GPLv3.txt](licenses/FFmpeg-GPLv3.txt)
 - **Python 3.11.9** embeddable（PSF License），<https://www.python.org/>，许可证原文见 [licenses/Python.txt](licenses/Python.txt)
 
 相机原厂 LRF/MP4 占位文件属于设备生成的用户素材，不随本仓库分发。
