@@ -1,0 +1,48 @@
+name: 构建发布包
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本号（用于压缩包命名，例如 2.2）"
+        required: false
+        default: "2.2"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 FFmpeg 与 Python
+        shell: pwsh
+        run: .\tools\fetch-deps.ps1
+
+      - name: 编译并打包
+        shell: pwsh
+        run: |
+          $v = "${{ github.event.inputs.version }}"
+          if (-not $v) { $v = "${{ github.ref_name }}".TrimStart('v') }
+          .\build.ps1 -Version $v
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: NanoLrfConverter-win64
+          path: release/*.zip
+          if-no-files-found: error
+
+      - name: 附加到 Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.zip
+          generate_release_notes: true
