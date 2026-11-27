@@ -236,10 +236,17 @@ namespace NanoLrfTool
 
             templateReady = slots.Count > 0 &&
                             File.Exists(pythonPath) && File.Exists(injectScript) && File.Exists(patchScript);
+            if (slots.Count == 0)
+            {
+                Log("还没有占位槽：把相机录的一段 LRF + MP4 成对放进“模板”文件夹，再重启本程序。", ColorRed);
+            }
+            else if (!File.Exists(pythonPath) || !File.Exists(injectScript) || !File.Exists(patchScript))
+            {
+                Log("注入组件不完整：缺少 python\\python.exe 或 工具脚本\\ 下的脚本。", ColorRed);
+            }
             if (!templateReady)
             {
-                Log("没有找到可用的占位槽，或注入组件不完整。", ColorRed);
-                Log("请确认 模板、python、工具脚本 三个文件夹都在程序目录下。", ColorRed);
+                Log("补齐上面的内容后重启本程序，即可开始转换。", ColorMuted);
             }
             else
             {
@@ -1272,9 +1279,22 @@ namespace NanoLrfTool
                     "缺少组件", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            if (!templateReady)
+            if (slots.Count == 0)
             {
-                MessageBox.Show(this, "NANO 兼容组件不完整。\r\n请确认 模板、python、工具脚本 三个文件夹都在程序目录下。",
+                MessageBox.Show(this,
+                    "还没有占位槽，无法转换。\r\n\r\n" +
+                    "1. 在 NANO 上录一段 2～3 秒的视频；\r\n" +
+                    "2. 连电脑，打开“文件传输：内置存储”里的 DCIM\\DJI_001；\r\n" +
+                    "3. 把同名的一对 .LRF + .MP4 复制进本程序的“模板”文件夹；\r\n" +
+                    "4. 重启本程序，日志显示“已加载 N 个占位槽”后再开始。\r\n\r\n" +
+                    "替换模式是一个占位槽对应一个视频。",
+                    "还没有占位槽", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (!File.Exists(pythonPath) || !File.Exists(injectScript) || !File.Exists(patchScript))
+            {
+                MessageBox.Show(this,
+                    "注入组件不完整。\r\n请确认 python\\ 和 工具脚本\\ 两个文件夹都在程序目录下，且没有被杀毒软件隔离。",
                     "缺少组件", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
